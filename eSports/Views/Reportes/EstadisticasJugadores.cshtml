@@ -1,0 +1,75 @@
+@model IEnumerable<eSports.DTOs.EstadisticasJugadorDto>
+
+@{
+    ViewData["Title"] = "Estadísticas de Jugadores";
+}
+
+<div class="fade-in-up">
+    <h1 class="display-4 mb-4">
+        <i class="bi bi-bar-chart-fill me-3"></i>Estadísticas de Jugadores
+    </h1>
+
+    <div class="card shadow-lg">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Jugador</th>
+                            <th class="text-center">Partidas</th>
+                            <th class="text-center">K/D/A</th>
+                            <th class="text-center">Puntos Total</th>
+                            <th class="text-center">Prom. Puntos</th>
+                            <th class="text-center">Daño Total</th>
+                            <th class="text-center">Ratio Daño</th>
+                            <th class="text-center">KDA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var jugador in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@jugador.Nickname</strong>
+                                    <br />
+                                    <small class="text-muted">@jugador.Equipo</small>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-secondary">@jugador.TotalPartidas</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-success">@jugador.PromedioAsesinatos.ToString("F1")</span>
+                                    <span class="badge bg-danger">@jugador.PromedioMuertes.ToString("F1")</span>
+                                    <span class="badge bg-info">@jugador.PromedioAsistencias.ToString("F1")</span>
+                                </td>
+                                <td class="text-center">
+                                    <strong class="text-primary">@jugador.PuntuacionTotal</strong>
+                                </td>
+                                <td class="text-center">
+                                    @jugador.PromedioPuntuacion.ToString("F2")
+                                </td>
+                                <td class="text-center">
+                                    @jugador.PromedioDanoCausado.ToString("F0")
+                                </td>
+                                <td class="text-center">
+                                    @{
+                                        var ratioClass = jugador.RatioDanoEfectividad >= 2 ? "success" : 
+                                                        jugador.RatioDanoEfectividad >= 1.5 ? "warning" : "danger";
+                                    }
+                                    <span class="badge bg-@ratioClass">@jugador.RatioDanoEfectividad.ToString("F2")</span>
+                                </td>
+                                <td class="text-center">
+                                    @{
+                                        var kdaClass = jugador.KDA >= 3 ? "success" : 
+                                                      jugador.KDA >= 1.5 ? "warning" : "danger";
+                                    }
+                                    <span class="badge bg-@kdaClass">@jugador.KDA.ToString("F2")</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

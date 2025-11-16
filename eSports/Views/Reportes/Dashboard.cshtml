@@ -1,0 +1,272 @@
+@{
+    ViewData["Title"] = "Dashboard - Torneo eSports";
+    var top5 = ViewBag.Top5 as IEnumerable<eSports.DTOs.Top5JugadorDto>;
+    var estadisticas = ViewBag.Estadisticas as IEnumerable<eSports.DTOs.EstadisticasJugadorDto>;
+    var partidasPorMapa = ViewBag.PartidasPorMapa as Dictionary<string, int>;
+    var promediosPorMapa = ViewBag.PromediosPorMapa as Dictionary<string, double>;
+}
+
+<div class="animate-fade-in">
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-5xl font-bold mb-2 bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
+            <i class="bi bi-speedometer2 mr-3"></i>Dashboard
+        </h1>
+        <p class="text-gray-400 text-lg">Panel de control y estadísticas del torneo</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="glass-effect rounded-xl p-6 hover:scale-105 transition-transform duration-300">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-400 text-sm font-medium">Total Jugadores</p>
+                    <p class="text-4xl font-bold mt-2 text-purple-400">@(estadisticas?.Count() ?? 0)</p>
+                </div>
+                <div class="w-16 h-16 gradient-primary rounded-full flex items-center justify-center">
+                    <i class="bi bi-people text-3xl text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-effect rounded-xl p-6 hover:scale-105 transition-transform duration-300">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-400 text-sm font-medium">Total Partidas</p>
+                    <p class="text-4xl font-bold mt-2 text-blue-400">@(estadisticas?.Sum(e => e.TotalPartidas) ?? 0)</p>
+                </div>
+                <div class="w-16 h-16 gradient-success rounded-full flex items-center justify-center">
+                    <i class="bi bi-trophy text-3xl text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-effect rounded-xl p-6 hover:scale-105 transition-transform duration-300">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-400 text-sm font-medium">Puntuación Total</p>
+                    <p class="text-4xl font-bold mt-2 text-green-400">@(estadisticas?.Sum(e => e.PuntuacionTotal).ToString("N0") ?? "0")</p>
+                </div>
+                <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-600 rounded-full flex items-center justify-center">
+                    <i class="bi bi-star-fill text-3xl text-white"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-effect rounded-xl p-6 hover:scale-105 transition-transform duration-300">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-400 text-sm font-medium">Promedio General</p>
+                    <p class="text-4xl font-bold mt-2 text-pink-400">
+                        @{
+                            var promedioGeneral = estadisticas?.Average(e => e.PromedioPuntuacion) ?? 0;
+                        }
+                        @promedioGeneral.ToString("F0")
+                    </p>
+                </div>
+                <div class="w-16 h-16 gradient-secondary rounded-full flex items-center justify-center">
+                    <i class="bi bi-graph-up text-3xl text-white"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top 5 Jugadores -->
+    <div class="mb-8">
+        <h2 class="text-3xl font-bold mb-6 flex items-center">
+            <i class="bi bi-award-fill mr-3 text-yellow-400"></i>
+            <span>Top 5 Jugadores</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            @if (top5 != null)
+            {
+                @foreach (var jugador in top5)
+                {
+                    var medalColor = jugador.Posicion == 1 ? "from-yellow-400 to-yellow-600" :
+                                    jugador.Posicion == 2 ? "from-gray-300 to-gray-500" :
+                                    jugador.Posicion == 3 ? "from-orange-400 to-orange-600" :
+                                    "from-purple-400 to-purple-600";
+
+                    <div class="glass-effect rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+                        <div class="w-20 h-20 bg-gradient-to-br @medalColor rounded-full mx-auto flex items-center justify-center mb-4">
+                            @if (jugador.Posicion <= 3)
+                            {
+                                <i class="bi bi-trophy-fill text-4xl text-white"></i>
+                            }
+                            else
+                            {
+                                <span class="text-3xl font-bold text-white">#@jugador.Posicion</span>
+                            }
+                        </div>
+                        <h3 class="text-xl font-bold mb-1">@jugador.Nickname</h3>
+                        <p class="text-gray-400 text-sm mb-3">@(jugador.Equipo ?? "Sin equipo")</p>
+                        <div class="glass-effect rounded-lg p-3">
+                            <p class="text-3xl font-bold text-purple-400">@jugador.PuntuacionTotal.ToString("N0")</p>
+                            <p class="text-gray-400 text-xs">Puntos Totales</p>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Partidas por Mapa -->
+        <div class="glass-effect rounded-xl p-6">
+            <h3 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="bi bi-map mr-3 text-blue-400"></i>
+                <span>Partidas por Mapa</span>
+            </h3>
+            @if (partidasPorMapa != null)
+            {
+                var maxPartidas = partidasPorMapa.Values.Max();
+                <div class="space-y-4">
+                    @foreach (var mapa in partidasPorMapa.OrderByDescending(m => m.Value))
+                    {
+                        var percentage = (double)mapa.Value / maxPartidas * 100;
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">@mapa.Key</span>
+                                <span class="text-purple-400 font-bold">@mapa.Value partidas</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-3 overflow-hidden">
+                                <div class="gradient-primary h-full rounded-full transition-all duration-500" 
+                                     style="width: @percentage%"></div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- Promedios por Mapa -->
+        <div class="glass-effect rounded-xl p-6">
+            <h3 class="text-2xl font-bold mb-6 flex items-center">
+                <i class="bi bi-star-half mr-3 text-yellow-400"></i>
+                <span>Promedio de Puntuación por Mapa</span>
+            </h3>
+            @if (promediosPorMapa != null)
+            {
+                var maxPromedio = promediosPorMapa.Values.Max();
+                <div class="space-y-4">
+                    @foreach (var mapa in promediosPorMapa.OrderByDescending(m => m.Value))
+                    {
+                        var percentage = mapa.Value / maxPromedio * 100;
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">@mapa.Key</span>
+                                <span class="text-green-400 font-bold">@mapa.Value.ToString("F0") pts</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-3 overflow-hidden">
+                                <div class="gradient-success h-full rounded-full transition-all duration-500" 
+                                     style="width: @percentage%"></div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Tabla de Estadísticas Resumidas -->
+    <div class="glass-effect rounded-xl p-6">
+        <h3 class="text-2xl font-bold mb-6 flex items-center">
+            <i class="bi bi-bar-chart-fill mr-3 text-pink-400"></i>
+            <span>Resumen de Estadísticas</span>
+        </h3>
+        @if (estadisticas != null)
+        {
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="gradient-primary text-white">
+                        <tr>
+                            <th class="px-4 py-3 text-left rounded-tl-lg">Jugador</th>
+                            <th class="px-4 py-3 text-center">Partidas</th>
+                            <th class="px-4 py-3 text-center">Puntuación</th>
+                            <th class="px-4 py-3 text-center">K/D/A</th>
+                            <th class="px-4 py-3 text-center rounded-tr-lg">KDA Ratio</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-700">
+                        @foreach (var jugador in estadisticas.OrderByDescending(e => e.PuntuacionTotal).Take(10))
+                        {
+                            <tr class="hover:bg-white hover:bg-opacity-5 transition-colors">
+                                <td class="px-4 py-4">
+                                    <div>
+                                        <div class="font-bold">@jugador.Nickname</div>
+                                        <div class="text-sm text-gray-400">@jugador.Equipo</div>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4 text-center">
+                                    <span class="px-3 py-1 bg-gray-700 rounded-full text-sm">@jugador.TotalPartidas</span>
+                                </td>
+                                <td class="px-4 py-4 text-center">
+                                    <span class="text-purple-400 font-bold">@jugador.PuntuacionTotal.ToString("N0")</span>
+                                </td>
+                                <td class="px-4 py-4 text-center">
+                                    <div class="flex justify-center space-x-1">
+                                        <span class="px-2 py-1 bg-green-500 bg-opacity-20 text-green-400 rounded text-xs">
+                                            @jugador.PromedioAsesinatos.ToString("F1")
+                                        </span>
+                                        <span class="px-2 py-1 bg-red-500 bg-opacity-20 text-red-400 rounded text-xs">
+                                            @jugador.PromedioMuertes.ToString("F1")
+                                        </span>
+                                        <span class="px-2 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded text-xs">
+                                            @jugador.PromedioAsistencias.ToString("F1")
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4 text-center">
+                                    @{
+                                        var kdaClass = jugador.KDA >= 3 ? "bg-green-500" :
+                                                      jugador.KDA >= 1.5 ? "bg-yellow-500" : "bg-red-500";
+                                    }
+                                    <span class="px-3 py-1 @kdaClass bg-opacity-20 rounded-full font-bold">
+                                        @jugador.KDA.ToString("F2")
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="@Url.Action("Create", "Jugadores")" 
+           class="glass-effect rounded-xl p-6 hover:scale-105 transition-transform duration-300 flex items-center space-x-4">
+            <div class="w-12 h-12 gradient-primary rounded-full flex items-center justify-center">
+                <i class="bi bi-person-plus text-2xl text-white"></i>
+            </div>
+            <div>
+                <p class="font-bold text-lg">Nuevo Jugador</p>
+                <p class="text-gray-400 text-sm">Registrar un jugador</p>
+            </div>
+        </a>
+
+        <a href="@Url.Action("Create", "Partidas")" 
+           class="glass-effect rounded-xl p-6 hover:scale-105 transition-transform duration-300 flex items-center space-x-4">
+            <div class="w-12 h-12 gradient-success rounded-full flex items-center justify-center">
+                <i class="bi bi-plus-circle text-2xl text-white"></i>
+            </div>
+            <div>
+                <p class="font-bold text-lg">Nueva Partida</p>
+                <p class="text-gray-400 text-sm">Registrar partida</p>
+            </div>
+        </a>
+
+        <a href="@Url.Action("EstadisticasJugadores", "Reportes")" 
+           class="glass-effect rounded-xl p-6 hover:scale-105 transition-transform duration-300 flex items-center space-x-4">
+            <div class="w-12 h-12 gradient-secondary rounded-full flex items-center justify-center">
+                <i class="bi bi-graph-up text-2xl text-white"></i>
+            </div>
+            <div>
+                <p class="font-bold text-lg">Ver Reportes</p>
+                <p class="text-gray-400 text-sm">Estadísticas completas</p>
+            </div>
+        </a>
+    </div>
+</div>

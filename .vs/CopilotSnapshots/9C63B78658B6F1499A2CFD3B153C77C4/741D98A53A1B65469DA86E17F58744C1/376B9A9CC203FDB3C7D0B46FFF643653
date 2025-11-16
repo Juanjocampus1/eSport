@@ -1,0 +1,126 @@
+﻿@model IEnumerable<eSports.DTOs.JugadorDto>
+
+@{
+    ViewData["Title"] = "Listado de Jugadores";
+}
+
+<div class="animate-fade-in">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-5xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
+            <i class="bi bi-people-fill mr-3"></i>Jugadores
+        </h1>
+        <a href="@Url.Action("Create")" 
+           class="px-6 py-3 gradient-primary rounded-full font-bold hover:scale-110 transition-transform duration-300 shadow-lg">
+            <i class="bi bi-plus-circle mr-2"></i>Nuevo Jugador
+        </a>
+    </div>
+
+    <div class="glass-effect rounded-2xl overflow-hidden shadow-2xl">
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="gradient-primary text-white">
+                    <tr>
+                        <th class="px-6 py-4 text-left font-bold">
+                            <i class="bi bi-hash mr-2"></i>ID
+                        </th>
+                        <th class="px-6 py-4 text-left font-bold">
+                            <i class="bi bi-person-badge mr-2"></i>Nickname
+                        </th>
+                        <th class="px-6 py-4 text-left font-bold">
+                            <i class="bi bi-people mr-2"></i>Equipo
+                        </th>
+                        <th class="px-6 py-4 text-left font-bold">
+                            <i class="bi bi-flag mr-2"></i>País
+                        </th>
+                        <th class="px-6 py-4 text-center font-bold">
+                            <i class="bi bi-calendar mr-2"></i>Edad
+                        </th>
+                        <th class="px-6 py-4 text-center font-bold">
+                            <i class="bi bi-star-fill mr-2"></i>Nivel
+                        </th>
+                        <th class="px-6 py-4 text-center font-bold">
+                            <i class="bi bi-trophy-fill mr-2"></i>V/D
+                        </th>
+                        <th class="px-6 py-4 text-center font-bold">
+                            <i class="bi bi-gear-fill mr-2"></i>Acciones
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-700">
+                    @foreach (var jugador in Model)
+                    {
+                        var winRate = (jugador.Victorias + jugador.Derrotas) > 0 
+                            ? Math.Round((double)jugador.Victorias / (jugador.Victorias + jugador.Derrotas) * 100, 1) 
+                            : 0;
+                        var winRateClass = winRate >= 60 ? "bg-green-500" : winRate >= 40 ? "bg-yellow-500" : "bg-red-500";
+                        
+                        <tr class="hover:bg-white hover:bg-opacity-5 transition-colors">
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-gray-700 rounded-full text-sm font-bold">@jugador.IdJugador</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="font-bold text-lg">@jugador.Nickname</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                @if (!string.IsNullOrEmpty(jugador.Equipo))
+                                {
+                                    <span class="px-3 py-1 bg-blue-500 bg-opacity-20 text-blue-400 rounded-full text-sm">
+                                        @jugador.Equipo
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-gray-500">Sin equipo</span>
+                                }
+                            </td>
+                            <td class="px-6 py-4">@(jugador.Pais ?? "N/A")</td>
+                            <td class="px-6 py-4 text-center">@(jugador.Edad?.ToString() ?? "N/A")</td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center justify-center space-x-2">
+                                    <span class="px-3 py-1 gradient-primary rounded-full text-sm font-bold">
+                                        @(jugador.Nivel ?? 0)
+                                    </span>
+                                    <div class="w-16 bg-gray-700 rounded-full h-2 overflow-hidden">
+                                        <div class="gradient-primary h-full transition-all duration-500" 
+                                             style="width: @(jugador.Nivel ?? 0)%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-center">
+                                <span class="px-3 py-1 @winRateClass bg-opacity-20 rounded-full font-bold text-sm">
+                                    @jugador.Victorias/@jugador.Derrotas (@winRate%)
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex justify-center space-x-2">
+                                    <a href="@Url.Action("Details", new { id = jugador.IdJugador })" 
+                                       class="px-3 py-2 bg-blue-500 bg-opacity-20 text-blue-400 rounded-lg hover:bg-opacity-40 transition-all"
+                                       title="Ver detalles">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="@Url.Action("Edit", new { id = jugador.IdJugador })" 
+                                       class="px-3 py-2 bg-yellow-500 bg-opacity-20 text-yellow-400 rounded-lg hover:bg-opacity-40 transition-all"
+                                       title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="@Url.Action("Delete", new { id = jugador.IdJugador })" 
+                                       class="px-3 py-2 bg-red-500 bg-opacity-20 text-red-400 rounded-lg hover:bg-opacity-40 transition-all"
+                                       title="Eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-6 text-center">
+        <p class="text-gray-400">
+            <i class="bi bi-info-circle mr-2"></i>
+            Total de jugadores: <span class="font-bold text-purple-400">@Model.Count()</span>
+        </p>
+    </div>
+</div>

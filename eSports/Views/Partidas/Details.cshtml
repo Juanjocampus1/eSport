@@ -1,0 +1,132 @@
+@model eSports.DTOs.PartidaDto
+
+@{
+    ViewData["Title"] = "Detalles de la Partida";
+}
+
+<div class="fade-in-up">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-lg">
+                <div class="card-header bg-gradient text-white" style="background: var(--primary-gradient);">
+                    <h2 class="mb-0">
+                        <i class="bi bi-trophy me-2"></i>Detalles de la Partida
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="stats-card">
+                                <div class="stats-icon"><i class="bi bi-person"></i></div>
+                                <h5 class="mt-2">@Model.NicknameJugador</h5>
+                                <p class="text-muted small mb-0">Jugador</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card">
+                                <div class="stats-icon"><i class="bi bi-calendar"></i></div>
+                                <h5 class="mt-2">@Model.FechaPartida.ToString("dd/MM/yyyy")</h5>
+                                <p class="text-muted small mb-0">Fecha</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card">
+                                <div class="stats-icon"><i class="bi bi-map"></i></div>
+                                <h5 class="mt-2">@(Model.Mapa ?? "N/A")</h5>
+                                <p class="text-muted small mb-0">Mapa</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card">
+                                <div class="stats-icon"><i class="bi bi-clock"></i></div>
+                                <h5 class="mt-2">@(Model.DuracionMin ?? 0) min</h5>
+                                <p class="text-muted small mb-0">Duración</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="mb-3"><i class="bi bi-graph-up me-2"></i>Rendimiento</h4>
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="stats-card bg-primary bg-opacity-10">
+                                <h3 class="text-primary">@(Model.Puntuacion ?? 0)</h3>
+                                <p class="text-muted small mb-0">Puntuación</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card bg-success bg-opacity-10">
+                                <h3 class="text-success">@(Model.Asesinatos ?? 0)</h3>
+                                <p class="text-muted small mb-0">Asesinatos</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card bg-danger bg-opacity-10">
+                                <h3 class="text-danger">@(Model.Muertes ?? 0)</h3>
+                                <p class="text-muted small mb-0">Muertes</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stats-card bg-info bg-opacity-10">
+                                <h3 class="text-info">@(Model.Asistencias ?? 0)</h3>
+                                <p class="text-muted small mb-0">Asistencias</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="mb-3"><i class="bi bi-shield me-2"></i>Daño</h4>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="stats-card bg-warning bg-opacity-10">
+                                <h4 class="text-warning">@(Model.DanoCausado ?? 0)</h4>
+                                <p class="text-muted small mb-0">Daño Causado</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stats-card bg-secondary bg-opacity-10">
+                                <h4 class="text-secondary">@(Model.DanoRecibido ?? 0)</h4>
+                                <p class="text-muted small mb-0">Daño Recibido</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="mb-3"><i class="bi bi-trophy me-2"></i>Otros</h4>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="stats-card">
+                                <h5>@(Model.ObjetivosCapturaros ?? 0)</h5>
+                                <p class="text-muted small mb-0">Objetivos Capturados</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stats-card">
+                                <h5>@(Model.Curaciones ?? 0)</h5>
+                                <p class="text-muted small mb-0">Curaciones</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="stats-card">
+                                <h5>@(Model.ExperienciaObtenida ?? 0)</h5>
+                                <p class="text-muted small mb-0">Experiencia</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left me-2"></i>Volver
+                        </a>
+                        <div>
+                            <a asp-action="Edit" asp-route-id="@Model.IdPartida" class="btn btn-warning">
+                                <i class="bi bi-pencil me-2"></i>Editar
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.IdPartida" class="btn btn-danger">
+                                <i class="bi bi-trash me-2"></i>Eliminar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,83 @@
+@model IEnumerable<eSports.DTOs.ComparativaDanoDto>
+
+@{
+    ViewData["Title"] = "Comparativa de Daño";
+}
+
+<div class="fade-in-up">
+    <h1 class="display-4 mb-4">
+        <i class="bi bi-shield-shaded me-3"></i>Comparativa de Daño
+    </h1>
+
+    <div class="card shadow-lg">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th><i class="bi bi-person me-2"></i>Jugador</th>
+                            <th class="text-center"><i class="bi bi-lightning-fill me-2"></i>Daño Causado</th>
+                            <th class="text-center"><i class="bi bi-shield-fill-x me-2"></i>Daño Recibido</th>
+                            <th class="text-center"><i class="bi bi-graph-up me-2"></i>Diferencia</th>
+                            <th class="text-center"><i class="bi bi-percent me-2"></i>Ratio</th>
+                            <th class="text-center"><i class="bi bi-bar-chart me-2"></i>Rendimiento</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var comparativa in Model)
+                        {
+                            var efectividad = comparativa.DiferenciaDano >= 0 ? "positivo" : "negativo";
+                            var barWidth = comparativa.RatioDano * 20;
+                            if (barWidth > 100) barWidth = 100;
+
+                            <tr>
+                                <td><strong>@comparativa.Nickname</strong></td>
+                                <td class="text-center">
+                                    <span class="badge bg-warning">@comparativa.TotalDanoCausado.ToString("N0")</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-danger">@comparativa.TotalDanoRecibido.ToString("N0")</span>
+                                </td>
+                                <td class="text-center">
+                                    @if (comparativa.DiferenciaDano >= 0)
+                                    {
+                                        <span class="badge bg-success">+@comparativa.DiferenciaDano.ToString("N0")</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">@comparativa.DiferenciaDano.ToString("N0")</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @{
+                                        var ratioClass = comparativa.RatioDano >= 2 ? "success" : 
+                                                        comparativa.RatioDano >= 1.5 ? "info" : 
+                                                        comparativa.RatioDano >= 1 ? "warning" : "danger";
+                                    }
+                                    <span class="badge bg-@ratioClass">@comparativa.RatioDano.ToString("F2")</span>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-@ratioClass" role="progressbar" 
+                                             style="width: @barWidth%" 
+                                             aria-valuenow="@barWidth" aria-valuemin="0" aria-valuemax="100">
+                                            @comparativa.RatioDano.ToString("F2")x
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>
+            <strong>Interpretación:</strong> Un ratio mayor a 1.0 indica que el jugador causa más daño del que recibe, 
+            lo cual es positivo. Los mejores jugadores tienen ratios superiores a 2.0.
+        </div>
+    </div>
+</div>

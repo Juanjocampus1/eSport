@@ -1,0 +1,169 @@
+@model eSports.DTOs.PartidaDto
+
+@{
+    ViewData["Title"] = "Crear Partida";
+}
+
+<div class="fade-in-up">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-lg">
+                <div class="card-header bg-gradient text-white" style="background: var(--primary-gradient);">
+                    <h2 class="mb-0">
+                        <i class="bi bi-plus-circle-fill me-2"></i>Registrar Nueva Partida
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="IdJugador" class="form-label">
+                                    <i class="bi bi-person me-2"></i>Jugador
+                                </label>
+                                <select asp-for="IdJugador" class="form-select" asp-items="ViewBag.Jugadores">
+                                    <option value="">-- Seleccione un jugador --</option>
+                                </select>
+                                <span asp-validation-for="IdJugador" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FechaPartida" class="form-label">
+                                    <i class="bi bi-calendar me-2"></i>Fecha de la Partida
+                                </label>
+                                <input asp-for="FechaPartida" type="date" class="form-control" />
+                                <span asp-validation-for="FechaPartida" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Mapa" class="form-label">
+                                    <i class="bi bi-map me-2"></i>Mapa
+                                </label>
+                                <select asp-for="Mapa" class="form-select">
+                                    <option value="">-- Seleccione un mapa --</option>
+                                    <option value="Infernal Arena">Infernal Arena</option>
+                                    <option value="Frozen City">Frozen City</option>
+                                    <option value="Lost Temple">Lost Temple</option>
+                                    <option value="Cyber Ruins">Cyber Ruins</option>
+                                </select>
+                                <span asp-validation-for="Mapa" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DuracionMin" class="form-label">
+                                    <i class="bi bi-clock me-2"></i>Duración (minutos)
+                                </label>
+                                <input asp-for="DuracionMin" type="number" class="form-control" placeholder="Duración en minutos" />
+                                <span asp-validation-for="DuracionMin" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4 mb-3">
+                            <i class="bi bi-graph-up me-2"></i>Estadísticas de Combate
+                        </h5>
+
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="Asesinatos" class="form-label">
+                                    <i class="bi bi-crosshair me-2"></i>Asesinatos
+                                </label>
+                                <input asp-for="Asesinatos" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="Asesinatos" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="Muertes" class="form-label">
+                                    <i class="bi bi-x-circle me-2"></i>Muertes
+                                </label>
+                                <input asp-for="Muertes" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="Muertes" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="Asistencias" class="form-label">
+                                    <i class="bi bi-hand-thumbs-up me-2"></i>Asistencias
+                                </label>
+                                <input asp-for="Asistencias" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="Asistencias" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="Puntuacion" class="form-label">
+                                    <i class="bi bi-star-fill me-2"></i>Puntuación
+                                </label>
+                                <input asp-for="Puntuacion" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="Puntuacion" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DanoCausado" class="form-label">
+                                    <i class="bi bi-lightning me-2"></i>Daño Causado
+                                </label>
+                                <input asp-for="DanoCausado" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="DanoCausado" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DanoRecibido" class="form-label">
+                                    <i class="bi bi-shield-fill-x me-2"></i>Daño Recibido
+                                </label>
+                                <input asp-for="DanoRecibido" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="DanoRecibido" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <h5 class="mt-4 mb-3">
+                            <i class="bi bi-trophy me-2"></i>Objetivos y Experiencia
+                        </h5>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="ObjetivosCapturaros" class="form-label">
+                                    <i class="bi bi-flag-fill me-2"></i>Objetivos Capturados
+                                </label>
+                                <input asp-for="ObjetivosCapturaros" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="ObjetivosCapturaros" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Curaciones" class="form-label">
+                                    <i class="bi bi-heart-fill me-2"></i>Curaciones
+                                </label>
+                                <input asp-for="Curaciones" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="Curaciones" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="ExperienciaObtenida" class="form-label">
+                                    <i class="bi bi-arrow-up-circle me-2"></i>Experiencia Obtenida
+                                </label>
+                                <input asp-for="ExperienciaObtenida" type="number" class="form-control" min="0" />
+                                <span asp-validation-for="ExperienciaObtenida" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>Volver
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save me-2"></i>Registrar Partida
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,57 @@
+@model eSports.DTOs.PartidaDto
+
+@{
+    ViewData["Title"] = "Eliminar Partida";
+}
+
+<div class="fade-in-up">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h2 class="mb-0">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Eliminar Partida
+                    </h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="alert alert-warning">
+                        ¿Está seguro de que desea eliminar esta partida?
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-4">Jugador:</dt>
+                        <dd class="col-sm-8"><strong>@Model.NicknameJugador</strong></dd>
+
+                        <dt class="col-sm-4">Fecha:</dt>
+                        <dd class="col-sm-8">@Model.FechaPartida.ToString("dd/MM/yyyy")</dd>
+
+                        <dt class="col-sm-4">Mapa:</dt>
+                        <dd class="col-sm-8">@(Model.Mapa ?? "N/A")</dd>
+
+                        <dt class="col-sm-4">Puntuación:</dt>
+                        <dd class="col-sm-8"><span class="badge bg-primary">@(Model.Puntuacion ?? 0)</span></dd>
+
+                        <dt class="col-sm-4">K/D/A:</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge bg-success">@(Model.Asesinatos ?? 0) K</span>
+                            <span class="badge bg-danger">@(Model.Muertes ?? 0) D</span>
+                            <span class="badge bg-info">@(Model.Asistencias ?? 0) A</span>
+                        </dd>
+                    </dl>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="IdPartida" />
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash me-2"></i>Eliminar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

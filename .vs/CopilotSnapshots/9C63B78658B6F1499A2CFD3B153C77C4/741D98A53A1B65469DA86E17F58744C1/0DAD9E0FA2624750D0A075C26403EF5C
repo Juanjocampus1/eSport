@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Torneo eSports</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        },
+                        secondary: {
+                            50: '#fdf4ff',
+                            100: '#fae8ff',
+                            200: '#f5d0fe',
+                            300: '#f0abfc',
+                            400: '#e879f9',
+                            500: '#d946ef',
+                            600: '#c026d3',
+                            700: '#a21caf',
+                            800: '#86198f',
+                            900: '#701a75',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-effect:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .gradient-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .gradient-success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-gray-100">
+    <header>
+        <nav class="glass-effect shadow-lg">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <a href="@Url.Action("Index", "Home")" class="flex items-center space-x-2">
+                        <i class="bi bi-controller text-3xl bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent"></i>
+                        <span class="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
+                            Torneo eSports
+                        </span>
+                    </a>
+                    
+                    <div class="hidden md:flex items-center space-x-1">
+                        <a href="@Url.Action("Index", "Home")" 
+                           class="px-4 py-2 rounded-lg hover:bg-white hover:bg-opacity-10 transition-all duration-300 flex items-center space-x-2">
+                            <i class="bi bi-house-door"></i>
+                            <span>Inicio</span>
+                        </a>
+                        <a href="@Url.Action("Index", "Jugadores")" 
+                           class="px-4 py-2 rounded-lg hover:bg-white hover:bg-opacity-10 transition-all duration-300 flex items-center space-x-2">
+                            <i class="bi bi-people"></i>
+                            <span>Jugadores</span>
+                        </a>
+                        <a href="@Url.Action("Index", "Partidas")" 
+                           class="px-4 py-2 rounded-lg hover:bg-white hover:bg-opacity-10 transition-all duration-300 flex items-center space-x-2">
+                            <i class="bi bi-trophy"></i>
+                            <span>Partidas</span>
+                        </a>
+                        <div class="relative dropdown">
+                            <button class="px-4 py-2 rounded-lg hover:bg-white hover:bg-opacity-10 transition-all duration-300 flex items-center space-x-2">
+                                <i class="bi bi-graph-up"></i>
+                                <span>Reportes</span>
+                                <i class="bi bi-chevron-down text-xs"></i>
+                            </button>
+                            <div class="dropdown-menu hidden absolute right-0 mt-2 w-56 glass-effect rounded-lg shadow-xl z-50">
+                                <a href="@Url.Action("Dashboard", "Reportes")" 
+                                   class="block px-4 py-3 hover:bg-white hover:bg-opacity-10 rounded-t-lg flex items-center space-x-2">
+                                    <i class="bi bi-speedometer2"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                                <a href="@Url.Action("EstadisticasJugadores", "Reportes")" 
+                                   class="block px-4 py-3 hover:bg-white hover:bg-opacity-10 flex items-center space-x-2">
+                                    <i class="bi bi-bar-chart"></i>
+                                    <span>Estadísticas</span>
+                                </a>
+                                <a href="@Url.Action("Top5Jugadores", "Reportes")" 
+                                   class="block px-4 py-3 hover:bg-white hover:bg-opacity-10 flex items-center space-x-2">
+                                    <i class="bi bi-award"></i>
+                                    <span>Top 5 Jugadores</span>
+                                </a>
+                                <a href="@Url.Action("ComparativaDano", "Reportes")" 
+                                   class="block px-4 py-3 hover:bg-white hover:bg-opacity-10 rounded-b-lg flex items-center space-x-2">
+                                    <i class="bi bi-shield-shaded"></i>
+                                    <span>Comparativa Daño</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <main role="main">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="mb-6 animate-fade-in">
+                    <div class="glass-effect rounded-lg p-4 border-l-4 border-green-500 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <i class="bi bi-check-circle text-green-500 text-2xl"></i>
+                            <span class="text-green-100">@TempData["SuccessMessage"]</span>
+                        </div>
+                        <button onclick="this.parentElement.parentElement.remove()" class="text-gray-400 hover:text-white">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="glass-effect mt-16 border-t border-gray-700">
+        <div class="container mx-auto px-4 py-6">
+            <div class="text-center text-gray-400">
+                <p>&copy; 2025 - Torneo eSports - 
+                    <a href="@Url.Action("Privacy", "Home")" class="text-purple-400 hover:text-purple-300 transition-colors">
+                        <i class="bi bi-shield-check"></i> Privacidad
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
